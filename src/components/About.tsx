@@ -41,10 +41,10 @@ export function About() {
               The Zelij Philosophy
             </h2>
             <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-              In traditional <span className="font-bold text-foreground">Zellige tilework</span>, intricate beauty is born from the meticulous placement of hand-cut pieces. We bring that same <span className="font-bold text-foreground">deterministic rigor</span> to the digital world. At Zelij Labs, we don't just write code—we engineer systems where every component serves a larger, high-performance purpose.
+              Traditional <span className="font-bold text-foreground">Zellige tilework</span> is beautiful because of precision, not in spite of it. Each piece is hand-cut, each placement deliberate. The whole only holds together because every part is exactly right. That&apos;s how we think about building technical systems.
             </p>
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              We specialize in bridging the gap between cutting-edge complexity and seamless business outcomes. Our mission is to architect environments where data, automation, and infrastructure converge with <span className="font-bold text-foreground">architectural precision</span>.
+              Our team has roots in data science, machine learning, data engineering, and cloud infrastructure. Over the years we&apos;ve built predictive analytics systems for enterprise clients, managed large-scale cloud deployments, and worked on data pipelines processing millions of records in production. That experience is what informs how we build AI systems today. We know what the underlying infrastructure has to look like for them to actually work.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-8">
