@@ -9,7 +9,7 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const basename = import.meta.env. PROD ? '/zelij-labs-showcase/' : '/';
+const basename = '/';
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
