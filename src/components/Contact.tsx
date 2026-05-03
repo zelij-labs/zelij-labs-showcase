@@ -5,22 +5,45 @@ import { Textarea } from "@/components/ui/textarea";
 import { Terminal, Mail, Cpu, Send, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
 
 export function Contact() {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    technicalScope: "",
+    message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Inquiry Authenticated",
-      description: "Our lead architect will review your project parameters shortly.",
-    });
-    setFormData({ name: "", email: "", technicalScope: "" });
+    setIsSubmitting(true);
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+      toast({
+        title: "Inquiry Authenticated",
+        description: "Our lead architect will review your project parameters shortly.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or email us directly at build@zelijlabs.com",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -89,13 +112,13 @@ export function Contact() {
                   <Textarea
                     placeholder="Briefly outline your vision or technical requirements (e.g., AI Agents, Data Pipelines, Custom Infrastructure)..."
                     className="min-h-[160px] bg-muted/10 border-white/5 focus-visible:ring-1 focus-visible:ring-accent resize-none p-4"
-                    value={formData.technicalScope}
-                    onChange={(e) => setFormData({ ...formData, technicalScope: e.target.value })}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full bg-accent hover:bg-accent/80 text-accent-foreground font-bold py-7 transition-all group">
-                  Initiate Review
+                <Button type="submit" disabled={isSubmitting} className="w-full bg-accent hover:bg-accent/80 text-accent-foreground font-bold py-7 transition-all group">
+                  {isSubmitting ? "Sending..." : "Initiate Review"}
                   <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </Button>
                 <div className="flex items-center justify-center gap-2 text-[9px] text-muted-foreground uppercase tracking-widest">

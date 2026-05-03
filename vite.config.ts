@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-  base: mode === 'production' ? '/zelij-labs-showcase/' : '/',
+  base: '/',
   build: {
     rollupOptions:  {
       input: {
